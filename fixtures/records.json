@@ -1,0 +1,212 @@
+{
+  "pool": {
+    "irreproducible": true,
+    "trays": {
+      "red": [
+        "X7",
+        "X8"
+      ],
+      "blue": [
+        "X7",
+        "X9"
+      ]
+    },
+    "maxOfflinePerStation": 2,
+    "sameMaterialExposureScope": "until-locked"
+  },
+  "capabilities": {
+    "A": [
+      "localRole",
+      "sealed"
+    ],
+    "B": [
+      "localRole",
+      "sealed"
+    ],
+    "desk": [
+      "monotonicLock"
+    ]
+  },
+  "events": [
+    {
+      "device": "A",
+      "kind": "prepare",
+      "material": "X7",
+      "alias": "red/1",
+      "role": "blind",
+      "round": 2
+    },
+    {
+      "device": "A",
+      "kind": "install",
+      "boot": 8,
+      "material": "X7",
+      "alias": "red/1",
+      "role": "blind",
+      "round": 2
+    },
+    {
+      "device": "B",
+      "kind": "install",
+      "boot": 4,
+      "material": "X8",
+      "alias": "red/2",
+      "role": "blind",
+      "round": 1
+    },
+    {
+      "device": "A",
+      "kind": "sealed",
+      "boot": 8,
+      "round": 2,
+      "id": "a4",
+      "photons": [
+        102,
+        94,
+        120
+      ]
+    },
+    {
+      "device": "B",
+      "kind": "sealed",
+      "boot": 4,
+      "round": 1,
+      "id": "b8",
+      "photons": [
+        99,
+        106,
+        110
+      ]
+    },
+    {
+      "device": "desk",
+      "kind": "lock",
+      "mark": 41,
+      "params": "p3",
+      "training": [
+        "t8"
+      ]
+    },
+    {
+      "device": "desk",
+      "kind": "unseal",
+      "mark": 42,
+      "capture": [
+        "a4",
+        "b8"
+      ]
+    },
+    {
+      "device": "B",
+      "kind": "install",
+      "boot": 3,
+      "material": "X7",
+      "alias": "blue/1",
+      "role": "tune",
+      "round": 4,
+      "deskMark": 37
+    },
+    {
+      "device": "B",
+      "kind": "spectrum",
+      "boot": 3,
+      "round": 4,
+      "id": "old4",
+      "photons": [
+        104,
+        95,
+        116
+      ],
+      "deskMark": 39
+    },
+    {
+      "device": "A",
+      "kind": "sealed",
+      "boot": 8,
+      "round": 2,
+      "id": "a4",
+      "photons": [
+        102,
+        94,
+        120
+      ]
+    },
+    {
+      "device": "B",
+      "kind": "install",
+      "boot": 5,
+      "material": "X9",
+      "alias": "blue/2",
+      "role": "blind",
+      "round": 1
+    },
+    {
+      "device": "B",
+      "kind": "sealed",
+      "boot": 5,
+      "round": 1,
+      "id": "new1",
+      "photons": [
+        111,
+        101,
+        121
+      ]
+    },
+    {
+      "device": "desk",
+      "kind": "tuningInput",
+      "mark": 35,
+      "material": "K2",
+      "id": "t8",
+      "photons": [
+        118,
+        115,
+        100
+      ]
+    },
+    {
+      "device": "desk",
+      "kind": "authorize",
+      "mark": 49,
+      "material": "X9",
+      "role": "blind",
+      "window": "next"
+    }
+  ],
+  "deskVolumes": {
+    "p2": [
+      1.01,
+      1.02,
+      0.995
+    ],
+    "p3": [
+      1.02,
+      1.01,
+      0.98
+    ]
+  },
+  "comparison": {
+    "tolerancePct": [
+      3,
+      4,
+      3
+    ],
+    "controls": {
+      "X7": [
+        104,
+        97,
+        114
+      ],
+      "X8": [
+        102,
+        108,
+        108
+      ],
+      "X9": [
+        110,
+        101,
+        117
+      ]
+    }
+  }
+}
